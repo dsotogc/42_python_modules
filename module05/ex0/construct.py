@@ -15,7 +15,9 @@ def main() -> None:
         print("Safe to install reagents without affecting the global system.")
 
         print("\nReagent installation path:")
-        print(site.getsitepackages()[0])
+        for path in site.getsitepackages([sys.prefix]):
+            if os.path.basename(path) == "site-packages":
+                print(path)
     else:
         print("LABORATORY STATUS: You are working in the open\n")
         print(f"Current Python: {sys.executable}")
